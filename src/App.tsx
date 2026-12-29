@@ -6,6 +6,7 @@ import AuthPage from './pages/AuthPage'
 import Dashboard from './pages/Dashboard'
 import GateOperations from './pages/GateOperations'
 import { RegistrationsPage, VehiclesPage, VisitorsPage } from './pages/VehiclePages'
+import { OverstayPage, RestrictionsPage, ViolationsPage } from './pages/SecurityPages'
 import { AppContext, initialState, useApp } from './data/store'
 import type { AppState } from './data/store'
 import type { Role, User } from './types'
@@ -80,6 +81,13 @@ export default function App() {
             </Route>
             <Route path="/" element={<RoleRoute roles={['guard','officer','owner']} />}>
               <Route path="visitors" element={<VisitorsPage />} />
+            </Route>
+            <Route path="/" element={<RoleRoute roles={['guard','officer']} />}>
+              <Route path="overstay" element={<OverstayPage />} />
+              <Route path="violations" element={<ViolationsPage />} />
+            </Route>
+            <Route path="/" element={<RoleRoute roles={['officer']} />}>
+              <Route path="restrictions" element={<RestrictionsPage />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to={currentUser ? '/dashboard' : '/login'} replace />} />

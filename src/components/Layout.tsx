@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { Bell, CarFront, ChevronDown, ClipboardCheck, DoorOpen, LayoutDashboard, LogOut, ShieldCheck, Siren, Users, Menu, X } from 'lucide-react'
+import { Bell, CalendarClock, CarFront, ChevronDown, ClipboardCheck, DoorOpen, LayoutDashboard, LogOut, ShieldAlert, ShieldCheck, Siren, Users, Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import { useApp } from '../data/store'
 import type { Role } from '../types'
@@ -10,6 +10,8 @@ const navByRole: Record<Role, { label: string; to: string; icon: typeof LayoutDa
     { label:'Gate Operations', to:'/gate', icon:DoorOpen },
     { label:'Vehicle Registry', to:'/vehicles', icon:CarFront },
     { label:'Visitor Management', to:'/visitors', icon:Users },
+    { label:'Overstay Alerts', to:'/overstay', icon:CalendarClock },
+    { label:'Incidents', to:'/violations', icon:ShieldAlert },
   ],
   officer: [
     { label:'Dashboard', to:'/dashboard', icon:LayoutDashboard },
@@ -17,6 +19,9 @@ const navByRole: Record<Role, { label: string; to: string; icon: typeof LayoutDa
     { label:'Registrations', to:'/registrations', icon:ClipboardCheck },
     { label:'Vehicles', to:'/vehicles', icon:CarFront },
     { label:'Visitors', to:'/visitors', icon:Users },
+    { label:'Overstays', to:'/overstay', icon:CalendarClock },
+    { label:'Violations', to:'/violations', icon:ShieldAlert },
+    { label:'Restrictions', to:'/restrictions', icon:ShieldCheck },
   ],
   admin: [
     { label:'Dashboard', to:'/dashboard', icon:LayoutDashboard },
