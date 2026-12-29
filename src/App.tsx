@@ -5,6 +5,7 @@ import Layout from './components/Layout'
 import AuthPage from './pages/AuthPage'
 import Dashboard from './pages/Dashboard'
 import GateOperations from './pages/GateOperations'
+import { RegistrationsPage, VehiclesPage, VisitorsPage } from './pages/VehiclePages'
 import { AppContext, initialState, useApp } from './data/store'
 import type { AppState } from './data/store'
 import type { Role, User } from './types'
@@ -70,6 +71,15 @@ export default function App() {
             </Route>
             <Route path="/" element={<RoleRoute roles={['guard','officer']} />}>
               <Route path="gate" element={<GateOperations />} />
+            </Route>
+            <Route path="/" element={<RoleRoute roles={['guard','officer','admin','owner']} />}>
+              <Route path="vehicles" element={<VehiclesPage />} />
+            </Route>
+            <Route path="/" element={<RoleRoute roles={['officer','owner']} />}>
+              <Route path="registrations" element={<RegistrationsPage />} />
+            </Route>
+            <Route path="/" element={<RoleRoute roles={['guard','officer','owner']} />}>
+              <Route path="visitors" element={<VisitorsPage />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to={currentUser ? '/dashboard' : '/login'} replace />} />

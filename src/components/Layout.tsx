@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { Bell, ChevronDown, DoorOpen, LayoutDashboard, LogOut, ShieldCheck, Siren, Menu, X } from 'lucide-react'
+import { Bell, CarFront, ChevronDown, ClipboardCheck, DoorOpen, LayoutDashboard, LogOut, ShieldCheck, Siren, Users, Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import { useApp } from '../data/store'
 import type { Role } from '../types'
@@ -8,16 +8,24 @@ const navByRole: Record<Role, { label: string; to: string; icon: typeof LayoutDa
   guard: [
     { label:'Dashboard', to:'/dashboard', icon:LayoutDashboard },
     { label:'Gate Operations', to:'/gate', icon:DoorOpen },
+    { label:'Vehicle Registry', to:'/vehicles', icon:CarFront },
+    { label:'Visitor Management', to:'/visitors', icon:Users },
   ],
   officer: [
     { label:'Dashboard', to:'/dashboard', icon:LayoutDashboard },
     { label:'Gate Operations', to:'/gate', icon:DoorOpen },
+    { label:'Registrations', to:'/registrations', icon:ClipboardCheck },
+    { label:'Vehicles', to:'/vehicles', icon:CarFront },
+    { label:'Visitors', to:'/visitors', icon:Users },
   ],
   admin: [
     { label:'Dashboard', to:'/dashboard', icon:LayoutDashboard },
   ],
   owner: [
     { label:'My Dashboard', to:'/dashboard', icon:LayoutDashboard },
+    { label:'My Vehicles', to:'/vehicles', icon:CarFront },
+    { label:'Registration Requests', to:'/registrations', icon:ClipboardCheck },
+    { label:'Visitor Invitations', to:'/visitors', icon:Users },
   ],
   dean: [
     { label:'Dashboard', to:'/dashboard', icon:LayoutDashboard },
