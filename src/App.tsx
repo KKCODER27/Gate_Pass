@@ -7,6 +7,7 @@ import Dashboard from './pages/Dashboard'
 import GateOperations from './pages/GateOperations'
 import { RegistrationsPage, VehiclesPage, VisitorsPage } from './pages/VehiclePages'
 import { OverstayPage, RestrictionsPage, ViolationsPage } from './pages/SecurityPages'
+import { AuditPage, DeanPage, EmergencyPage, NotificationsPage, ReportsPage, UsersPage } from './pages/AdminPages'
 import { AppContext, initialState, useApp } from './data/store'
 import type { AppState } from './data/store'
 import type { Role, User } from './types'
@@ -82,13 +83,25 @@ export default function App() {
             <Route path="/" element={<RoleRoute roles={['guard','officer','owner']} />}>
               <Route path="visitors" element={<VisitorsPage />} />
             </Route>
-            <Route path="/" element={<RoleRoute roles={['guard','officer']} />}>
+            <Route path="/" element={<RoleRoute roles={['guard','officer','dean']} />}>
               <Route path="overstay" element={<OverstayPage />} />
               <Route path="violations" element={<ViolationsPage />} />
             </Route>
             <Route path="/" element={<RoleRoute roles={['officer']} />}>
               <Route path="restrictions" element={<RestrictionsPage />} />
             </Route>
+            <Route path="/" element={<RoleRoute roles={['officer','dean']} />}>
+              <Route path="dean" element={<DeanPage />} />
+            </Route>
+            <Route path="/" element={<RoleRoute roles={['officer','admin','owner','dean']} />}>
+              <Route path="reports" element={<ReportsPage />} />
+            </Route>
+            <Route path="/" element={<RoleRoute roles={['admin']} />}>
+              <Route path="users" element={<UsersPage />} />
+              <Route path="audit" element={<AuditPage />} />
+              <Route path="emergency" element={<EmergencyPage />} />
+            </Route>
+            <Route path="notifications" element={<NotificationsPage />} />
           </Route>
           <Route path="*" element={<Navigate to={currentUser ? '/dashboard' : '/login'} replace />} />
         </Routes>

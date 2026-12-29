@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { Bell, CalendarClock, CarFront, ChevronDown, ClipboardCheck, DoorOpen, LayoutDashboard, LogOut, ShieldAlert, ShieldCheck, Siren, Users, Menu, X } from 'lucide-react'
+import { Activity, Bell, CalendarClock, CarFront, ChevronDown, ClipboardCheck, DoorOpen, FileText, LayoutDashboard, LogOut, Search, ShieldAlert, ShieldCheck, Siren, UserCog, Users, Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import { useApp } from '../data/store'
 import type { Role } from '../types'
@@ -12,6 +12,7 @@ const navByRole: Record<Role, { label: string; to: string; icon: typeof LayoutDa
     { label:'Visitor Management', to:'/visitors', icon:Users },
     { label:'Overstay Alerts', to:'/overstay', icon:CalendarClock },
     { label:'Incidents', to:'/violations', icon:ShieldAlert },
+    { label:'Notifications', to:'/notifications', icon:Bell },
   ],
   officer: [
     { label:'Dashboard', to:'/dashboard', icon:LayoutDashboard },
@@ -22,18 +23,31 @@ const navByRole: Record<Role, { label: string; to: string; icon: typeof LayoutDa
     { label:'Overstays', to:'/overstay', icon:CalendarClock },
     { label:'Violations', to:'/violations', icon:ShieldAlert },
     { label:'Restrictions', to:'/restrictions', icon:ShieldCheck },
+    { label:'Dean Correspondence', to:'/dean', icon:FileText },
+    { label:'Reports', to:'/reports', icon:Activity },
+    { label:'Notifications', to:'/notifications', icon:Bell },
   ],
   admin: [
     { label:'Dashboard', to:'/dashboard', icon:LayoutDashboard },
+    { label:'User Management', to:'/users', icon:UserCog },
+    { label:'Reports', to:'/reports', icon:Activity },
+    { label:'Audit Logs', to:'/audit', icon:Search },
+    { label:'Emergency Operations', to:'/emergency', icon:Siren },
+    { label:'Notifications', to:'/notifications', icon:Bell },
   ],
   owner: [
     { label:'My Dashboard', to:'/dashboard', icon:LayoutDashboard },
     { label:'My Vehicles', to:'/vehicles', icon:CarFront },
     { label:'Registration Requests', to:'/registrations', icon:ClipboardCheck },
     { label:'Visitor Invitations', to:'/visitors', icon:Users },
+    { label:'Visit History', to:'/reports', icon:Activity },
+    { label:'Notifications', to:'/notifications', icon:Bell },
   ],
   dean: [
     { label:'Dashboard', to:'/dashboard', icon:LayoutDashboard },
+    { label:'Disciplinary Cases', to:'/dean', icon:ClipboardCheck },
+    { label:'Incident Details', to:'/violations', icon:ShieldAlert },
+    { label:'Reports', to:'/reports', icon:Activity },
   ],
 }
 
