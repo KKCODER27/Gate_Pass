@@ -1,16 +1,24 @@
 import { useEffect, useState } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import { Toaster } from 'sonner'
+import Layout from './components/Layout'
 import AuthPage from './pages/AuthPage'
 import Dashboard from './pages/Dashboard'
-import { AppContext, initialState } from './data/store'
+import GateOperations from './pages/GateOperations'
+import { AppContext, initialState, useApp } from './data/store'
 import type { AppState } from './data/store'
 import type { Role, User } from './types'
-import { useApp } from './data/store'
 
-function RequireUser({ children }: { children: React.ReactNode }) {
+function ProtectedLayout() {
   const { currentUser } = useApp()
-  return currentUser ? <>{children}</> : <Navigate to="/login" replace />
+  return currentUser ? <Layout /> : <Navigate to="/login" replace />
+}
+
+function RoleRoute({ roles }: { roles: Role[] }) {
+  const { currentUser } = useApp()
+  if (!currentUser) return <Navigate to="/login" replace />
+  if (!roles.includes(currentUser.role)) return <div className="unauthorized"><h1>Access unavailable</h1><p>This role does not have permission to view this page.</p></div>
+  return <Outlet />
 }
 
 export default function App() {
@@ -55,8 +63,15 @@ export default function App() {
         <Toaster position="top-right" richColors />
         <Routes>
           <Route path="/login" element={currentUser ? <Navigate to="/dashboard" replace /> : <AuthPage />} />
-          <Route path="/dashboard" element={<RequireUser><Dashboard /></RequireUser>} />
-          <Route path="/" element={<Navigate to={currentUser ? '/dashboard' : '/login'} replace />} />
+          <Route element={<ProtectedLayout />}>
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/" element={<RoleRoute roles={['guard','officer','admin','owner','dean']} />}>
+              <Route path="dashboard" element={<Dashboard />} />
+            </Route>
+            <Route path="/" element={<RoleRoute roles={['guard','officer']} />}>
+              <Route path="gate" element={<GateOperations />} />
+            </Route>
+          </Route>
           <Route path="*" element={<Navigate to={currentUser ? '/dashboard' : '/login'} replace />} />
         </Routes>
       </BrowserRouter>
